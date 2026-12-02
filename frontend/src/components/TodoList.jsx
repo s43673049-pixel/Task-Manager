@@ -4,9 +4,9 @@ import { Check, Trash2, Pencil, CalendarDays } from "lucide-react";
 const TodoList = ({ todos, onToggle, onDelete, onEdit }) => {
 
   const priorityStyles = {
-    High: "bg-red-100 text-red-600",
-    Medium: "bg-yellow-100 text-yellow-600",
-    Low: "bg-green-100 text-green-600"
+    high: "bg-red-100 text-red-600",
+    medium: "bg-yellow-100 text-yellow-600",
+    low: "bg-green-100 text-green-600"
   };
   
   return (
@@ -36,11 +36,11 @@ const TodoList = ({ todos, onToggle, onDelete, onEdit }) => {
              </button>
 
              <div> 
-              <h3 className={`font-semibold ${todo.completed ? "line-through text-slate-400": "text-slate-800"}}`}>{todo.title}</h3>
+              <h3 className={`font-semibold ${todo.completed ? "line-through text-slate-400" : "text-slate-800"}`}>{todo.title}</h3>
 
               <div className="flex flex-wrap items-center gap-3 mt-2">
                 <span className={`text-xs px-3 py-1 rounded-full ${
-                  priorityStyles[todo.priority]
+                  priorityStyles[todo.priority.toLowerCase()]
                 }`}>
                   {todo.priority}
                 </span>

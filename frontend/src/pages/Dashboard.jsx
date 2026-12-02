@@ -3,7 +3,7 @@ import { CheckCircle, Clock, ListTodo, Plus, Search, CalendarDays } from "lucide
 
 import Sidebar from "../components/Sidebar";
 import StatsCard from "../components/StatsCard";
-import TodoList from "../components/ToDoList";
+import TodoList from "../components/TodoList";
 
 const Dashboard = () => {
   const [todos, setTodos] = useState([
@@ -18,7 +18,7 @@ const Dashboard = () => {
   const [dueDate, setDueDate]  = useState("");
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("All");
 
   const addTodo = () => {
     if (!input.trim()) return;
@@ -165,7 +165,7 @@ const Dashboard = () => {
           {/* search and filter */}
           <div className="flex flex-col md:flex-row justify-between gap-4 mb-6">
             <div className="flex items-center gap-3 bg-white px-4 py-3 rounded-xl border flex-1">
-              <Search size={19} ClassName="text-slate-400" />
+              <Search size={19} className="text-slate-400" />
 
               <input value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -176,7 +176,7 @@ const Dashboard = () => {
             <div className="flex gap-2">
               {["All", "Pending", "Completed"].map((item) => (
                 <button key={item}
-                oncLick={() => setFilter(item)}
+                onClick={() => setFilter(item)}
                 className={`px-4 py-2 rounded-xl ${filter === item ? "bg-violet-600 text-white" : "bg-white border text-slate-600"}`} >
                   {item}
                 </button>
@@ -186,7 +186,7 @@ const Dashboard = () => {
 
 {/* todo list */}
         <TodoList todos={filteredTodos} 
-        ontoggle={toggleTodo} 
+        onToggle={toggleTodo}
         onDelete={deleteTodo} 
         onEdit={editTodo} />
       </main>
